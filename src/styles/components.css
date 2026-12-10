@@ -730,3 +730,22 @@ body,
 :root[data-theme="dark"] .footer a:hover {
   color: var(--primary);
 }
+
+
+/* RESUME DOWNLOAD BUTTON - DARK MODE */
+
+:root[data-theme="dark"] .hero-actions a[href*="Rohit_Bagul_Resume"] {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 13px 26px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+:root[data-theme="dark"] .hero-actions a[href*="Rohit_Bagul_Resume"]:hover {
+  background: var(--surface);
+  color: var(--primary);
+  border-color: var(--primary);
+}
