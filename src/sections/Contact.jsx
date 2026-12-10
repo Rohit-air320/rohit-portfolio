@@ -1,3 +1,4 @@
+
 import React from "react";
 import { motion } from "framer-motion";
 import { Mail, Linkedin, Github, Send } from "lucide-react";
@@ -31,7 +32,7 @@ function Contact() {
           className="section-heading"
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.6 }}
         >
           <p className="section-label">LET'S CONNECT</p>
@@ -42,7 +43,7 @@ function Contact() {
           className="contact-content"
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.7 }}
         >
           <div className="contact-intro">
@@ -55,8 +56,8 @@ function Contact() {
           </div>
 
           <div className="contact-links">
-            {contactLinks.map((item) => (
-              <a
+            {contactLinks.map((item, index) => (
+              <motion.a
                 className="contact-link"
                 href={item.href}
                 key={item.label}
@@ -66,6 +67,10 @@ function Contact() {
                     ? undefined
                     : "noopener noreferrer"
                 }
+                initial={{ opacity: 0, x: 25 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: index * 0.12 }}
               >
                 <span className="contact-icon">{item.icon}</span>
 
@@ -75,7 +80,7 @@ function Contact() {
                 </span>
 
                 <Send size={16} />
-              </a>
+              </motion.a>
             ))}
           </div>
         </motion.div>

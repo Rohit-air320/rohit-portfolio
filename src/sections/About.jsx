@@ -1,3 +1,4 @@
+
 import React from "react";
 import { motion } from "framer-motion";
 import { Code2, GraduationCap, Lightbulb } from "lucide-react";
@@ -21,14 +22,20 @@ function About() {
     },
   ];
 
+  const reveal = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0 },
+  };
+
   return (
     <section className="about section" id="about">
       <div className="container">
         <motion.div
           className="section-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.6 }}
         >
           <p className="section-label">GET TO KNOW ME</p>
@@ -40,7 +47,7 @@ function About() {
             className="about-text"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.7 }}
           >
             <h3>Turning ideas into practical software solutions.</h3>
@@ -67,13 +74,12 @@ function About() {
             className="about-highlights"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.7 }}
           >
             {highlights.map((item) => (
               <div className="highlight-card" key={item.title}>
                 <div className="highlight-icon">{item.icon}</div>
-
                 <div>
                   <h4>{item.title}</h4>
                   <p>{item.description}</p>
