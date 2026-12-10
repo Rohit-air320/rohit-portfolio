@@ -479,3 +479,79 @@
     line-height: 1.8;
   }
 }
+
+
+
+/* DARK MODE THEME */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --primary: #0a84ff;
+  --secondary: #8e8e93;
+  --border: #38383a;
+}
+
+/* SMOOTH THEME TRANSITION */
+body,
+.header,
+.hero,
+.skill-card,
+.project-card,
+.certification-card,
+.timeline-item,
+.highlight-card,
+.contact-link,
+.footer {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+
+/* THEME TOGGLE BUTTON */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--primary);
+  transform: rotate(15deg);
+  border-color: var(--primary);
+}
+
+.nav a.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* DARK MODE NAVIGATION */
+:root[data-theme="dark"] .nav a {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .nav a.active,
+:root[data-theme="dark"] .nav a:hover {
+  color: var(--primary);
+}

@@ -1,10 +1,14 @@
 
 import React, { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("home");
+
+  const [isDarkMode, setIsDarkMode] = useState(
+    () => localStorage.getItem("portfolio-theme") === "dark"
+  );
 
   const navLinks = [
     { name: "Home", href: "#home" },
@@ -36,6 +40,18 @@ function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.setAttribute(
+      "data-theme",
+      isDarkMode ? "dark" : "light"
+    );
+
+    localStorage.setItem(
+      "portfolio-theme",
+      isDarkMode ? "dark" : "light"
+    );
+  }, [isDarkMode]);
+
   const handleNavClick = (section) => {
     setActiveLink(section);
     setMenuOpen(false);
@@ -60,7 +76,6 @@ function Header() {
               key={link.name}
               href={link.href}
               className={activeLink === section ? "active" : ""}
-              aria-current={activeLink === section ? "page" : undefined}
               onClick={() => handleNavClick(section)}
             >
               {link.name}
@@ -69,14 +84,25 @@ function Header() {
         })}
       </nav>
 
-      <button
-        className="menu-toggle"
-        onClick={() => setMenuOpen(!menuOpen)}
-        aria-label={menuOpen ? "Close menu" : "Open menu"}
-        aria-expanded={menuOpen}
-      >
-        {menuOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
+      <div className="header-actions">
+        <button
+          className="theme-toggle"
+          onClick={() => setIsDarkMode(!isDarkMode)}
+          aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+          title={isDarkMode ? "Light Mode" : "Dark Mode"}
+        >
+          {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
+        </button>
+
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
     </header>
   );
 }

@@ -101,3 +101,21 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+@media (max-width: 600px) {
+  .header-actions {
+    gap: 12px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
