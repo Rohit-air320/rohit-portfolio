@@ -9,10 +9,12 @@ import Experience from "./sections/Experience";
 import Certifications from "./sections/Certifications";
 import Contact from "./sections/Contact";
 import Footer from "./components/Footer";
+import InteractiveEffects from "./components/InteractiveEffects";
 
 function App() {
   return (
     <>
+    <InteractiveEffects />
       <Header />
 
       <main>
