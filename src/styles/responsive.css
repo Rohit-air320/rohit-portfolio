@@ -119,3 +119,34 @@
     justify-content: center;
   }
 }
+
+
+/* MOBILE NAVIGATION - DARK MODE */
+
+@media (max-width: 600px) {
+  :root[data-theme="dark"] .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  :root[data-theme="dark"] .nav a {
+    color: var(--text);
+  }
+
+  :root[data-theme="dark"] .nav a.active {
+    color: var(--primary);
+  }
+
+  :root[data-theme="dark"] .menu-toggle {
+    color: var(--text);
+  }
+}
+
+/* THEME TOGGLE - BOTH MODES */
+
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
