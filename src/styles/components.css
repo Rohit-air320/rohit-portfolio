@@ -555,3 +555,102 @@ body,
 :root[data-theme="dark"] .nav a:hover {
   color: var(--primary);
 }
+
+
+/* DARK MODE - ALL PORTFOLIO SECTIONS */
+
+:root[data-theme="dark"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Header */
+:root[data-theme="dark"] .header {
+  background: rgba(0, 0, 0, 0.88);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Hero */
+:root[data-theme="dark"] .hero {
+  background: var(--bg);
+}
+
+:root[data-theme="dark"] .hero p,
+:root[data-theme="dark"] .about-text p {
+  color: var(--muted);
+}
+
+/* About */
+:root[data-theme="dark"] .about {
+  background: var(--bg);
+}
+
+/* Skills */
+:root[data-theme="dark"] .skills {
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] .skill-card {
+  background: #2c2c2e;
+  border-color: var(--border);
+}
+
+/* Projects */
+:root[data-theme="dark"] .projects {
+  background: var(--bg);
+}
+
+:root[data-theme="dark"] .project-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+/* Experience */
+:root[data-theme="dark"] .experience {
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] .timeline-item {
+  background: #2c2c2e;
+  border-color: var(--border);
+}
+
+/* Certifications */
+:root[data-theme="dark"] .certifications {
+  background: var(--bg);
+}
+
+:root[data-theme="dark"] .certification-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+/* Contact */
+:root[data-theme="dark"] .contact {
+  background: var(--bg);
+}
+
+:root[data-theme="dark"] .contact-link {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+/* Footer */
+:root[data-theme="dark"] .footer {
+  background: #111111;
+  border-top: 1px solid var(--border);
+}
+
+/* Common text and borders */
+:root[data-theme="dark"] .section-heading h2,
+:root[data-theme="dark"] .skill-card h3,
+:root[data-theme="dark"] .project-card h3,
+:root[data-theme="dark"] .timeline-item h3,
+:root[data-theme="dark"] .certification-card h3 {
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .section-label {
+  color: var(--primary);
+}
+
