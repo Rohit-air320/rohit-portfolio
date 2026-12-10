@@ -654,3 +654,79 @@ body,
   color: var(--primary);
 }
 
+
+/* DARK MODE - BUTTONS AND HOVER EFFECTS */
+
+:root[data-theme="dark"] .btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+:root[data-theme="dark"] .btn-primary:hover {
+  background: #147ce5;
+  border-color: #147ce5;
+}
+
+:root[data-theme="dark"] .btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .btn-secondary:hover {
+  background: var(--surface);
+  border-color: var(--primary);
+}
+
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .skill-card,
+:root[data-theme="dark"] .certification-card,
+:root[data-theme="dark"] .contact-link {
+  transition: background 0.3s ease, border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+:root[data-theme="dark"] .project-card:hover,
+:root[data-theme="dark"] .skill-card:hover,
+:root[data-theme="dark"] .certification-card:hover,
+:root[data-theme="dark"] .contact-link:hover {
+  border-color: var(--primary);
+}
+
+
+/* DARK MODE - TEXT COLOR CONSISTENCY */
+
+:root[data-theme="dark"] .hero h1,
+:root[data-theme="dark"] .hero h2,
+:root[data-theme="dark"] .about h2,
+:root[data-theme="dark"] .skills h2,
+:root[data-theme="dark"] .projects h2,
+:root[data-theme="dark"] .experience h2,
+:root[data-theme="dark"] .certifications h2,
+:root[data-theme="dark"] .contact h2 {
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .about-text,
+:root[data-theme="dark"] .about-text p,
+:root[data-theme="dark"] .project-card p,
+:root[data-theme="dark"] .timeline-item p,
+:root[data-theme="dark"] .certification-card p,
+:root[data-theme="dark"] .contact p {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .logo {
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .footer,
+:root[data-theme="dark"] .footer p,
+:root[data-theme="dark"] .footer a {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .footer a:hover {
+  color: var(--primary);
+}
