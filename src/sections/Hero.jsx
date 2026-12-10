@@ -1,31 +1,43 @@
+
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Download } from "lucide-react";
 
 function Hero() {
+  const animation = {
+    hidden: { opacity: 0, y: 25 },
+    visible: { opacity: 1, y: 0 },
+  };
+
   return (
     <section className="hero" id="home">
       <div className="hero-content">
         <motion.p
           className="hero-label"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          variants={animation}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.6 }}
         >
           HELLO, I'M
         </motion.p>
 
         <motion.h1
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
+          variants={animation}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
           Rohit Vilas Bagul
         </motion.h1>
 
         <motion.h2
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
+          variants={animation}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
           Software Developer
@@ -33,8 +45,10 @@ function Hero() {
 
         <motion.p
           className="hero-description"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          variants={animation}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.7, delay: 0.3 }}
         >
           I build practical software solutions using Java, React,
@@ -44,8 +58,10 @@ function Hero() {
 
         <motion.div
           className="hero-actions"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          variants={animation}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.7, delay: 0.4 }}
         >
           <a href="#projects" className="btn btn-primary">
