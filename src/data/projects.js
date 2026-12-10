@@ -13,6 +13,7 @@ export const projects = [
       "REST API",
     ],
     github: "https://github.com/Rohit-air320",
+    liveLink: "https://beauty-salon-inventory-rho.vercel.app/login",
   },
   {
     title: "AI-Powered Resume Analyzer",
