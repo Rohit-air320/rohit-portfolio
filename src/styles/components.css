@@ -749,3 +749,91 @@ body,
   color: var(--primary);
   border-color: var(--primary);
 }
+
+
+
+/* INTERACTIVE SPARKLE EFFECTS */
+
+/* Desktop cursor sparkles and mobile tap bursts */
+.cursor-sparkle {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  color: var(--primary);
+  opacity: 0;
+  animation: sparkle-pop 0.8s ease-out forwards;
+  text-shadow: 0 0 8px currentColor;
+  transform: translate(-50%, -50%);
+}
+
+/* Floating particles for dark mode */
+.floating-particle {
+  position: fixed;
+  z-index: 9998;
+  bottom: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #ffffff;
+  opacity: 0;
+  box-shadow:
+    0 0 6px #ffffff,
+    0 0 12px rgba(255, 255, 255, 0.5);
+  animation: particle-float 9s linear forwards;
+}
+
+@keyframes sparkle-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+
+  40% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--move-x)),
+      calc(-50% + var(--move-y))
+    ) scale(0.2);
+  }
+}
+
+@keyframes particle-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  15% {
+    opacity: 0.6;
+  }
+
+  75% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--move-x), -110vh);
+  }
+}
+
+/* Dark mode sparkle visibility */
+:root[data-theme="dark"] .cursor-sparkle {
+  color: #ffffff;
+  text-shadow: 0 0 8px #ffffff;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-sparkle,
+  .floating-particle {
+    display: none;
+    animation: none;
+  }
+}
