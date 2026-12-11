@@ -33,7 +33,7 @@ function Experience() {
             <div className="timeline-content">
               <span className="timeline-date">Internship</span>
               <h3>Software Engineering Intern</h3>
-              <h4>Quasify Technologies</h4>
+              <h4>Cognifyz Technologies (Remote)</h4>
               <p>
                 Gained practical software engineering experience and
                 worked on development tasks in a professional environment.
